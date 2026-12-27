@@ -1,39 +1,51 @@
-name: Build Arber iOS (unsigned IPA)
+name: Build Yerba iOS (unsigned IPA)
+
 on:
-  push:
-    branches: [main]
+  # push trigger disabled while GitHub macOS runners are starved; Codemagic builds instead
   workflow_dispatch:
+
 jobs:
   build:
+    # xcode-27 image (macOS 27) ships Xcode 27 by default, which includes the
+    # iOS 26+ SDK needed for FoundationModels. Switched 2026-12-27 after
+    # macos-26 and macos-15 hosted runners sat queued 15-21 min without
+    # acquiring a runner. This file mirrors what is committed on GitHub main
+    # (commit 053a0ca, "Try xcode-27 runner").
     runs-on: xcode-27
     steps:
       - uses: actions/checkout@v4
+
       - name: Show Xcode version
         run: xcodebuild -version
+
       - name: Install XcodeGen
         run: brew install xcodegen
+
       - name: Generate Xcode project
         run: xcodegen generate
+
       - name: Build unsigned app
         run: |
           xcodebuild build \
-            -project Arber.xcodeproj \
-            -scheme Arber \
+            -project Yerba.xcodeproj \
+            -scheme Yerba \
             -configuration Release \
             -sdk iphoneos \
             -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO
+
       - name: Package unsigned IPA
         run: |
           APP=$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name '*.app' | head -1)
           echo "App: $APP"
           mkdir -p Payload
           cp -R "$APP" Payload/
-          zip -r Arber-unsigned.ipa Payload
-          ls -lh Arber-unsigned.ipa
+          zip -r Yerba-unsigned.ipa Payload
+          ls -lh Yerba-unsigned.ipa
+
       - uses: actions/upload-artifact@v4
         with:
-          name: Arber-unsigned-ipa
-          path: Arber-unsigned.ipa
+          name: Yerba-unsigned-ipa
+          path: Yerba-unsigned.ipa
           retention-days: 30
