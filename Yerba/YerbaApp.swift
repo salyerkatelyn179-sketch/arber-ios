@@ -35,15 +35,15 @@ struct LocalStore {
 
     init() {
         let store = LocalStore()
-        var error: String?
+        var loadFailure: String?
         let memory: Memory
         do { memory = try store.load() }
-        catch { memory = Memory(); error = "Could not read saved memory. No changes will be written." }
+        catch { memory = Memory(); loadFailure = "Could not read saved memory. No changes will be written." }
         brain = Brain(memory: memory, provider: AppleLocalProvider(), persist: { value in
-            if error != nil { throw BrainError.unavailable("Existing storage is unreadable.") }
+            if loadFailure != nil { throw BrainError.unavailable("Existing storage is unreadable.") }
             try store.save(value)
         })
-        loadError = error
+        loadError = loadFailure
         brain.onChange = { [weak self] in
             guard let self else { return }
             self.refresh += 1

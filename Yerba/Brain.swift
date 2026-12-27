@@ -122,7 +122,7 @@ enum BrainError: Error { case emptyReply, unavailable(String) }
     func correct(key: String, value: String) {
         var next = memory; next.correct(key: key, value: value)
         do { try persist(next); memory = next }
-        catch { error = "Correction not saved." }
+        catch { self.error = "Correction not saved." }
         onChange()
     }
 }
