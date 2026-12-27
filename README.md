@@ -1,9 +1,10 @@
-# Arber — native iPhone app (no Mac required)
+# Yerba — native iPhone app (no Mac required)
 
-Your agent as a real iOS app: Arber orb animation (WKWebView + WebGL shader),
+
+Your agent as a real iOS app: Yerba orb animation (WKWebView + WebGL shader),
 hold-to-talk dictation (`SFSpeechRecognizer`), on-device brain (Apple Foundation
 Models via your v0.3 `Brain.swift` / `AppleLocalProvider.swift`), and replies
-spoken by your Arber voice server (`/api/speak`) via `AVAudioPlayer`.
+spoken by your Yerba voice server (`/api/speak`) via `AVAudioPlayer`.
 
 **Honest status: this has NOT been compiled.** It was assembled on a Linux box
 with no Xcode. The Swift is written to be syntactically plausible and uses only
@@ -19,7 +20,7 @@ falling back to a remote model (by design, from your v0.3 code).
 Hold sphere ──► SFSpeechRecognizer (on-device) ──► Brain (Foundation Models, local)
                                                           │ reply text + prosody
 Release ──────► send transcript                           ▼
-                                          POST {text} ──► your Arber /api/speak (Modal)
+                                          POST {text} ──► your Yerba /api/speak (Modal)
                                                           │ audio/mpeg
 Orb states: listening → generating (4-pill morph) → speaking → ready
 ```
@@ -31,17 +32,17 @@ excluded from backup. The only network call is reply text to your own voice serv
 
 1. Create a **public** GitHub repo (public repos get free macOS runner minutes;
    private repos burn paid minutes at 10× rate).
-2. Push this whole `arber-ios/` folder to it:
+2. Push this whole `yerba-ios/` folder to it:
    ```bash
-   cd arber-ios
-   git init && git add -A && git commit -m "Arber iOS"
+   cd yerba-ios
+   git init && git add -A && git commit -m "Yerba iOS"
    git branch -M main
    git remote add origin https://github.com/<you>/<repo>.git
    git push -u origin main
    ```
-3. The **Build Arber iOS** workflow runs automatically (or Actions tab → Run workflow).
-   It installs XcodeGen, generates `Arber.xcodeproj` from `project.yml`, builds
-   unsigned, and uploads **`Arber-unsigned.ipa`** as an artifact.
+3. The **Build Yerba iOS** workflow runs automatically (or Actions tab → Run workflow).
+   It installs XcodeGen, generates `Yerba.xcodeproj` from `project.yml`, builds
+   unsigned, and uploads **`Yerba-unsigned.ipa`** as an artifact.
 4. Download the artifact from the workflow run page and unzip it to get the `.ipa`.
 
 ## Install on your iPhone
@@ -49,7 +50,7 @@ excluded from backup. The only network call is reply text to your own voice serv
 ### Option A — SideStore / AltStore with a free Apple ID (free, 7-day refresh)
 1. Install **SideStore** (sidestore.io) or **AltStore** (altstore.io) — both need a
    one-time setup; SideStore can refresh on-device over Wi-Fi after that.
-2. Sideload `Arber-unsigned.ipa` with your free Apple ID. The tool re-signs it with
+2. Sideload `Yerba-unsigned.ipa` with your free Apple ID. The tool re-signs it with
    your personal certificate.
 3. **Caveat:** free Apple ID signatures expire every **7 days**; the app stops
    launching until refreshed (SideStore/AltStore can auto-refresh on Wi-Fi).
@@ -64,8 +65,8 @@ per TestFlight upload, no 7-day refresh, installable by link. This is the
 "it just works" path if the free refresh dance gets old.
 
 ### Option C — PWA fallback (zero install friction)
-The webpage version (`arber-talk-web/index.html`) added to the Home Screen from
-Safari: same orb, same Arber voice, hold-to-talk where Safari allows dictation —
+The webpage version (`yerba-talk-web/index.html`) added to the Home Screen from
+Safari: same orb, same Yerba voice, hold-to-talk where Safari allows dictation —
 but no local Foundation Models brain (a webpage can't access it) and replies come
 by paste. Good stopgap while the native build is sorted.
 
@@ -74,12 +75,12 @@ by paste. Good stopgap while the native build is sorted.
 ```
 project.yml                  XcodeGen spec (iOS 26 deployment target)
 .github/workflows/build-ios.yml
-Arber/
-  ArberApp.swift             SwiftUI shell, wiring, local memory store
+Yerba/
+  YerbaApp.swift             SwiftUI shell, wiring, local memory store
   Brain.swift                your v0.3 brain (+ onReply callback hook)
   AppleLocalProvider.swift   your v0.3 Foundation Models provider, unchanged
   SpeechInput.swift          hold-to-talk SFSpeechRecognizer
-  ArberTTS.swift             POST /api/speak, chunked, AVAudioPlayer queue
+  YerbaTTS.swift             POST /api/speak, chunked, AVAudioPlayer queue
   OrbView.swift              WKWebView orb + JS bridge
   Resources/orb.html         your animation CSS/JS/markup, inlined
 ```

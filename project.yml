@@ -1,6 +1,6 @@
-name: Arber
+name: Yerba
 options:
-  bundleIdPrefix: com.arber
+  bundleIdPrefix: com.yerba
   deploymentTarget:
     iOS: "26.0"   # Foundation Models (AppleLocalProvider) requires iOS 26+
   createIntermediateGroups: true
@@ -11,25 +11,25 @@ settings:
     CODE_SIGNING_ALLOWED: "NO"
     CODE_SIGNING_REQUIRED: "NO"
 targets:
-  Arber:
+  Yerba:
     type: application
     platform: iOS
     sources:
-      - path: Arber
+      - path: Yerba
     info:
-      path: Arber/Info.plist
+      path: Yerba/Info.plist
       properties:
-        CFBundleDisplayName: Arber
+        CFBundleDisplayName: Yerba
         UILaunchStoryboardName: ""
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
-        NSMicrophoneUsageDescription: Arber listens while you hold the sphere so it can reply.
-        NSSpeechRecognitionUsageDescription: Arber transcribes your speech on-device to send to its local brain.
+        NSMicrophoneUsageDescription: Yerba listens while you hold the sphere so it can reply.
+        NSSpeechRecognitionUsageDescription: Yerba transcribes your speech on-device to send to its local brain.
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.arber.agent
+        PRODUCT_BUNDLE_IDENTIFIER: com.yerba.agent
         MARKETING_VERSION: "0.1.0"
         CURRENT_PROJECT_VERSION: "1"
         ASSETCATALOG_COMPILER_APPICON_NAME: ""
